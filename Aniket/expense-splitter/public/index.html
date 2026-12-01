@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SplitMate | Group Expense Splitter</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">S</span>
+                SplitMate
+            </a>
+
+            <span class="nav-label">Group Expense Manager</span>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Page heading -->
+        <section class="welcome-section">
+            <div>
+                <p class="eyebrow">YOUR GROUP DASHBOARD</p>
+                <h1>Manage expenses together.</h1>
+                <p class="welcome-text">
+                    Track shared expenses, calculate balances and settle up easily.
+                </p>
+            </div>
+        </section>
+
+        <!-- Dashboard cards -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">👥</div>
+                <p>Total Members</p>
+                <h2 id="memberCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">🧾</div>
+                <p>Total Expenses</p>
+                <h2 id="expenseCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">₹</div>
+                <p>Total Group Spending</p>
+                <h2 id="totalSpending">₹0.00</h2>
+            </div>
+
+        </section>
+
+        <!-- Notification -->
+        <div id="message" class="message"></div>
+
+        <!-- Members section -->
+        <section class="panel">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">GROUP MANAGEMENT</p>
+                    <h2>Group Members</h2>
+                    <p class="section-description">
+                        Add your friends to start splitting expenses.
+                    </p>
+                </div>
+            </div>
+
+            <form id="memberForm" class="member-form">
+                <input
+                    type="text"
+                    id="memberName"
+                    placeholder="Enter member name"
+                    required
+                >
+
+                <button type="submit" class="primary-btn">
+                    + Add Member
+                </button>
+            </form>
+
+            <div id="membersList" class="members-list">
+                <p class="empty-state">No members added yet.</p>
+            </div>
+
+        </section>
+
+        <!-- Add Expense section -->
+        <section class="panel">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">NEW TRANSACTION</p>
+                    <h2>Add an Expense</h2>
+                    <p class="section-description">
+                        Enter the expense and select who paid and who shares it.
+                    </p>
+                </div>
+            </div>
+
+            <form id="expenseForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="description">Expense Description</label>
+                        <input
+                            type="text"
+                            id="description"
+                            placeholder="e.g. Dinner, Movie, Shopping"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Amount (₹)</label>
+                        <input
+                            type="number"
+                            id="amount"
+                            placeholder="e.g. 1000"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="paidBy">Who paid?</label>
+                        <select id="paidBy" required>
+                            <option value="">Select payer</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="share-section">
+                    <div class="share-heading">
+                        <label>Who shares this expense?</label>
+                        <span class="hint">Select one or more members</span>
+                    </div>
+
+                    <div id="shareMembers" class="share-members">
+                        <p class="empty-state">
+                            Add members before creating an expense.
+                        </p>
+                    </div>
+                </div>
+
+                <button type="submit" class="primary-btn add-expense-btn">
+                    + Add Expense
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Expense list -->
+        <section class="panel">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">TRANSACTION HISTORY</p>
+                    <h2>All Expenses</h2>
+                    <p class="section-description">
+                        View all expenses recorded by your group.
+                    </p>
+                </div>
+            </div>
+
+            <div id="expensesList" class="expenses-list">
+                <p class="empty-state">No expenses added yet.</p>
+            </div>
+
+        </section>
+
+        <!-- Balances section -->
+        <section class="panel">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">FINANCIAL OVERVIEW</p>
+                    <h2>Group Balances</h2>
+                    <p class="section-description">
+                        See who owes money and who should receive money.
+                    </p>
+                </div>
+            </div>
+
+            <div id="balancesList" class="balances-grid">
+                <p class="empty-state">Add members to calculate balances.</p>
+            </div>
+
+        </section>
+
+        <!-- Settle up section -->
+        <section class="panel settle-panel">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">FINAL STEP</p>
+                    <h2>Settle Up</h2>
+                    <p class="section-description">
+                        Suggested payments to clear all group debts.
+                    </p>
+                </div>
+            </div>
+
+            <div id="settlementsList" class="settlements-list">
+                <p class="empty-state">No payments needed yet.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>SplitMate — Split expenses. Stay friends.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

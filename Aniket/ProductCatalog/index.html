@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopHub | Product Store</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="navbar">
+
+            <a href="#" class="logo">
+                <i class="fa-solid fa-bag-shopping"></i>
+                ShopHub<span>.</span>
+            </a>
+
+            <div class="nav-text">
+                Your everyday shopping destination
+            </div>
+
+            <div class="nav-icon">
+                <i class="fa-solid fa-store"></i>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">
+                <i class="fa-solid fa-sparkles"></i>
+                NEW COLLECTION
+            </span>
+
+            <h1>
+                Discover products<br>
+                you'll <span>love.</span>
+            </h1>
+
+            <p>
+                Explore our collection of quality products
+                at amazing prices.
+            </p>
+
+            <a href="#shop" class="hero-btn">
+                Explore Products
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+        <div class="hero-decoration">
+            <i class="fa-solid fa-bag-shopping"></i>
+        </div>
+
+    </section>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="container" id="shop">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="section-tag">OUR COLLECTION</span>
+                <h2>Explore Products</h2>
+                <p>Find exactly what you're looking for.</p>
+            </div>
+
+            <span class="product-label">
+                <i class="fa-solid fa-box"></i>
+                Product Store
+            </span>
+
+        </div>
+
+
+        <!-- SEARCH AND CATEGORY -->
+
+        <div class="filter-box">
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search products by name..."
+                >
+
+                <button id="searchBtn">
+                    Search
+                </button>
+
+            </div>
+
+            <div class="category-box">
+
+                <i class="fa-solid fa-filter"></i>
+
+                <select id="categorySelect">
+
+                    <option value="">All Categories</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- STATUS MESSAGE -->
+
+        <p id="message"></p>
+
+
+        <!-- PRODUCTS -->
+
+        <div id="productContainer" class="products"></div>
+
+
+        <!-- PAGINATION -->
+
+        <div class="pagination">
+
+            <button id="prevBtn" disabled>
+                <i class="fa-solid fa-arrow-left"></i>
+                Previous
+            </button>
+
+            <span id="pageNumber">Page 1</span>
+
+            <button id="nextBtn">
+                Next
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- PRODUCT DETAILS MODAL -->
+
+    <div id="productModal" class="modal">
+
+        <div class="modal-content">
+
+            <button id="closeModal" class="close-modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div id="productDetails"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <a href="#" class="logo">
+            <i class="fa-solid fa-bag-shopping"></i>
+            ShopHub<span>.</span>
+        </a>
+
+        <p>Made with care. Happy Shopping!</p>
+
+        <p class="copyright">
+            © 2026 ShopHub. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
